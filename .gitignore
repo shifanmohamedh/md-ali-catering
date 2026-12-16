@@ -1,0 +1,5 @@
+raw/
+.idea/
+.codesight/
+.playwright-mcp/
+.DS_Store
