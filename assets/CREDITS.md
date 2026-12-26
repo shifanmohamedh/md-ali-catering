@@ -14,4 +14,4 @@ Everything in `images/food`, `images/kitchen`, `images/events`, `images/brand` a
 
 Fonts: Marcellus and Anek Tamil, SIL Open Font License.
 
-`images/place/hogenakkal-falls.webp` is stock too: https://www.pexels.com/photo/35310666/ (Pexels licence).
+`images/place/tamil-nadu-town-palms.webp` is stock too: https://www.pexels.com/photo/38746273/ (Coimbatore) (Pexels licence).
