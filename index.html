@@ -84,6 +84,30 @@
     "name": "Home biryani orders",
     "description": "Biryani from 1 KG with home delivery."
    }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Stage decoration",
+    "description": "Stage decoration for weddings, receptions and other events."
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Welcome drinks, ice cream, sweets and paan",
+    "description": "Welcome drinks, ice cream, sweets and paan for guests at any event."
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Event entertainment",
+    "description": "Chenda melam, DJ and teddy dance for weddings, receptions and other events."
+   }
   }
  ],
  "hasMenu": {
@@ -97,11 +121,33 @@
     "hasMenuItem": [
      {
       "@type": "MenuItem",
-      "name": "Mutton Biryani"
+      "name": "Mutton Biryani",
+      "offers": {
+       "@type": "Offer",
+       "price": "1700",
+       "priceCurrency": "INR",
+       "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "1700",
+        "priceCurrency": "INR",
+        "unitCode": "KGM"
+       }
+      }
      },
      {
       "@type": "MenuItem",
-      "name": "Chicken Biryani"
+      "name": "Chicken Biryani",
+      "offers": {
+       "@type": "Offer",
+       "price": "900",
+       "priceCurrency": "INR",
+       "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "900",
+        "priceCurrency": "INR",
+        "unitCode": "KGM"
+       }
+      }
      },
      {
       "@type": "MenuItem",
@@ -216,8 +262,10 @@
         <li class="wide-only"><a href="#menu">Food menu</a></li>
         <li><a href="#events">Events</a></li>
         <li><a href="#services">Services</a></li>
+        <li class="phone-only"><a href="#extras">Stage, sweets and music</a></li>
+        <li class="phone-only"><a href="#decoration">Buffet decoration</a></li>
         <li><a href="#areas">Areas we serve</a></li>
-        <li><a href="#decoration">Decoration</a></li>
+        <li class="wide-only"><a href="#extras">Decoration</a></li>
         <li class="phone-only"><a href="#about">Meet MD Ali</a></li>
         <li class="phone-only"><a href="#faq">Questions</a></li>
         <li class="wide-only nav-tel"><a href="tel:+917200700398">72007 00398</a></li>
@@ -281,6 +329,15 @@
       <h2>Our catering menu</h2>
       <p>Traditional recipes, cooked fresh for your function. Select the dishes you would like and we will send you a quote. <span class="ta-line" lang="ta">தேவையான உணவுகளைத் தேர்ந்தெடுங்கள், விலை விவரம் அனுப்புகிறோம்.</span></p>
     </div>
+    <div class="prices" aria-labelledby="h-prices" role="group">
+      <h3 id="h-prices">Biryani price per KG</h3>
+      <dl>
+        <div><dt>Mutton Biryani</dt><dd><span>₹</span>1,700</dd></div>
+        <div><dt>Chicken Biryani</dt><dd><span>₹</span>900</dd></div>
+      </dl>
+      <p><b>Included:</b> dalcha, and raita or oil brinjal.</p>
+      <a class="go" href="#enquiry-form" data-type="Home order (from 1 KG)">Order by the KG</a>
+    </div>
     <nav class="jump" aria-label="Menu groups"><a href="#biryani">Biryani</a><a href="#starters">Starters</a><a href="#mains">Mains</a><a href="#sweets">Sweets</a></nav>
     <p class="key"><span><i class="mark veg" aria-hidden="true"></i>Veg</span><span><i class="mark" aria-hidden="true"></i>Non-veg</span></p>
     <div class="menu">
@@ -290,8 +347,8 @@
           <div class="disc turn"><img src="assets/images/food/plate-biryani-meal.webp" srcset="assets/images/food/plate-biryani-meal-640.webp 640w, assets/images/food/plate-biryani-meal.webp 1200w" sizes="(min-width: 960px) 28vw, 50vw" width="1200" height="1200" alt="Chicken biryani with egg and chicken fry on a banana leaf" loading="lazy" decoding="async"></div>
         </div>
         <ul class="dishes">
-          <li><label><input type="checkbox" value="Mutton Biryani"><span class="mark"></span><span>Mutton Biryani<span class="sr-only">, non-veg</span></span><span class="tick" aria-hidden="true"><svg class="t-add"><use href="#i-plus"/></svg><svg class="t-done"><use href="#i-check"/></svg></span></label></li>
-          <li><label><input type="checkbox" value="Chicken Biryani"><span class="mark"></span><span>Chicken Biryani<span class="sr-only">, non-veg</span></span><span class="tick" aria-hidden="true"><svg class="t-add"><use href="#i-plus"/></svg><svg class="t-done"><use href="#i-check"/></svg></span></label></li>
+          <li><label><input type="checkbox" value="Mutton Biryani"><span class="mark"></span><span>Mutton Biryani<span class="sr-only">, non-veg</span><small class="rate">₹1,700 per KG</small></span><span class="tick" aria-hidden="true"><svg class="t-add"><use href="#i-plus"/></svg><svg class="t-done"><use href="#i-check"/></svg></span></label></li>
+          <li><label><input type="checkbox" value="Chicken Biryani"><span class="mark"></span><span>Chicken Biryani<span class="sr-only">, non-veg</span><small class="rate">₹900 per KG</small></span><span class="tick" aria-hidden="true"><svg class="t-add"><use href="#i-plus"/></svg><svg class="t-done"><use href="#i-check"/></svg></span></label></li>
           <li><label><input type="checkbox" value="White Khushka"><span class="mark veg"></span><span>White Khushka<span class="sr-only">, veg</span></span><span class="tick" aria-hidden="true"><svg class="t-add"><use href="#i-plus"/></svg><svg class="t-done"><use href="#i-check"/></svg></span></label></li>
           <li><label><input type="checkbox" value="Steamed White Rice"><span class="mark veg"></span><span>Steamed White Rice<span class="sr-only">, veg</span></span><span class="tick" aria-hidden="true"><svg class="t-add"><use href="#i-plus"/></svg><svg class="t-done"><use href="#i-check"/></svg></span></label></li>
         </ul>
@@ -334,7 +391,7 @@
         </ul>
       </div>
     </div>
-    <p class="menu-foot">Prices depend on the dishes you choose and the number of guests.</p>
+    <p class="menu-foot">For functions, the price depends on the dishes you choose and the number of guests.</p>
     <p class="sr-only" id="pick-status" role="status"></p>
   </div>
 </section>
@@ -426,6 +483,56 @@
       <h3>Occasions we cater</h3>
       <ul><li>Weddings</li><li>Receptions</li><li>Birthdays</li><li>Manjal Neerattu Vizha</li><li>Baby showers</li><li>Kari Virundhu</li><li>House functions</li><li>Corporate events</li></ul>
     </div>
+    <div class="extras" id="extras">
+      <div class="intro">
+        <h2>Stage, sweets and music too</h2>
+        <p>For weddings, receptions and any other event. Select what you need and we will add it to your quote. Pictures show the style of each service. <span class="ta-line" lang="ta">மேடை அலங்காரம், வரவேற்பு பானங்கள், ஐஸ்கிரீம், இனிப்பு, பீடா, செண்டை மேளம், டிஜே, டெடி நடனம்.</span></p>
+      </div>
+      <ul class="extra-grid">
+          <li class="extra x-stage"><label><input type="checkbox" value="Stage decoration">
+            <span class="ex-pic"><img src="assets/images/extras/stage-decoration.webp" srcset="assets/images/extras/stage-decoration-800.webp 800w, assets/images/extras/stage-decoration.webp 1600w" sizes="(min-width: 1240px) 1240px, 92vw" width="1600" height="1067" alt="Reception stage with gold drapes, flower arches and carved gold chairs" loading="lazy" decoding="async"><i class="curtain" aria-hidden="true"></i><i class="curtain right" aria-hidden="true"></i></span>
+            <span class="ex-text"><b>Stage decoration</b><span>Drapes, flowers, lights and seating for the couple.</span></span><span class="tick" aria-hidden="true"><svg class="t-add"><use href="#i-plus"/></svg><svg class="t-done"><use href="#i-check"/></svg></span></label></li>
+          <li class="extra x-drinks"><label><input type="checkbox" value="Welcome drinks">
+            <span class="ex-pic disc"><img src="assets/images/extras/welcome-drinks.webp" srcset="assets/images/extras/welcome-drinks-640.webp 640w, assets/images/extras/welcome-drinks.webp 1000w" sizes="(min-width: 960px) 22vw, 44vw" width="1000" height="1000" alt="Orange and rose drinks topped with petals in rows of glasses" loading="lazy" decoding="async"></span>
+            <span class="ex-text"><b>Welcome drinks</b><span>Served as your guests arrive.</span></span><span class="tick" aria-hidden="true"><svg class="t-add"><use href="#i-plus"/></svg><svg class="t-done"><use href="#i-check"/></svg></span></label></li>
+          <li class="extra x-ice"><label><input type="checkbox" value="Ice cream">
+            <span class="ex-pic disc"><img src="assets/images/extras/ice-cream.webp" srcset="assets/images/extras/ice-cream-640.webp 640w, assets/images/extras/ice-cream.webp 1000w" sizes="(min-width: 960px) 22vw, 44vw" width="1000" height="1000" alt="Scoops of kulfi ice cream with almonds and pistachios" loading="lazy" decoding="async"></span>
+            <span class="ex-text"><b>Ice cream</b><span>A cool finish after biryani.</span></span><span class="tick" aria-hidden="true"><svg class="t-add"><use href="#i-plus"/></svg><svg class="t-done"><use href="#i-check"/></svg></span></label></li>
+          <li class="extra x-sweets"><label><input type="checkbox" value="Sweets">
+            <span class="ex-pic disc"><img src="assets/images/extras/sweets.webp" srcset="assets/images/extras/sweets-640.webp 640w, assets/images/extras/sweets.webp 1000w" sizes="(min-width: 960px) 22vw, 44vw" width="1000" height="1000" alt="Orange laddus stacked in a brass bowl" loading="lazy" decoding="async"></span>
+            <span class="ex-text"><b>Sweets</b><span>Traditional favourites to share.</span></span><span class="tick" aria-hidden="true"><svg class="t-add"><use href="#i-plus"/></svg><svg class="t-done"><use href="#i-check"/></svg></span></label></li>
+          <li class="extra x-paan"><label><input type="checkbox" value="Paan">
+            <span class="ex-pic disc"><img src="assets/images/extras/paan.webp" srcset="assets/images/extras/paan-640.webp 640w, assets/images/extras/paan.webp 1000w" sizes="(min-width: 960px) 22vw, 44vw" width="1000" height="1000" alt="Betel leaves being filled with sweet paan toppings" loading="lazy" decoding="async"></span>
+            <span class="ex-text"><b>Paan</b><span>Sweet betel leaf after the feast.</span></span><span class="tick" aria-hidden="true"><svg class="t-add"><use href="#i-plus"/></svg><svg class="t-done"><use href="#i-check"/></svg></span></label></li>
+          <li class="extra x-chenda"><label><input type="checkbox" value="Chenda melam">
+            <span class="ex-pic"><img src="assets/images/extras/chenda-melam.webp" srcset="assets/images/extras/chenda-melam-800.webp 800w, assets/images/extras/chenda-melam.webp 1400w" sizes="(min-width: 960px) 30vw, 92vw" width="1400" height="934" alt="Chenda drummers in white and blue playing together in a crowd" loading="lazy" decoding="async"></span>
+            <span class="ex-text"><b>Chenda melam</b><span>Live drummers for a grand entry.</span></span><span class="tick" aria-hidden="true"><svg class="t-add"><use href="#i-plus"/></svg><svg class="t-done"><use href="#i-check"/></svg></span></label></li>
+          <li class="extra x-dj"><label><input type="checkbox" value="DJ">
+            <span class="ex-pic"><img src="assets/images/extras/dj.webp" srcset="assets/images/extras/dj-800.webp 800w, assets/images/extras/dj.webp 1400w" sizes="(min-width: 960px) 30vw, 92vw" width="1400" height="934" alt="DJ at a mixing desk under orange and white lights" loading="lazy" decoding="async"><i class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></i></span>
+            <span class="ex-text"><b>DJ</b><span>Music and lights for the celebration.</span></span><span class="tick" aria-hidden="true"><svg class="t-add"><use href="#i-plus"/></svg><svg class="t-done"><use href="#i-check"/></svg></span></label></li>
+          <li class="extra x-teddy"><label><input type="checkbox" value="Teddy dance">
+            <span class="ex-pic"><img src="assets/images/extras/teddy-dance.webp" srcset="assets/images/extras/teddy-dance-640.webp 640w, assets/images/extras/teddy-dance.webp 1200w" sizes="(min-width: 960px) 30vw, 92vw" width="1200" height="1679" alt="Performer in a teddy bear costume with a sparkling blue dress" loading="lazy" decoding="async"></span>
+            <span class="ex-text"><b>Teddy dance</b><span>A dancing teddy for children and photos.</span></span><span class="tick" aria-hidden="true"><svg class="t-add"><use href="#i-plus"/></svg><svg class="t-done"><use href="#i-check"/></svg></span></label></li>
+      </ul>
+      <p class="extra-foot"><a class="btn btn-main" href="#enquiry-form">Get a quote</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section coal" id="decoration">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Dining and buffet decoration ideas</h2>
+      <p>Decorated buffet counters, dressed dining tables and fresh flowers. Share a style you like and we will tell you what we can arrange.</p>
+    </div>
+    <div class="decor-grid">
+      <figure class="first"><img src="assets/images/decor/decorated-buffet.webp" srcset="assets/images/decor/decorated-buffet-800.webp 800w, assets/images/decor/decorated-buffet.webp 1400w" sizes="(min-width: 960px) 46vw, 92vw" width="1400" height="933" style="object-position:50% 70%" alt="Buffet serving dishes set out under gold drapes with tall red and orange flower arrangements" loading="lazy" decoding="async"><figcaption>Decorated buffet</figcaption></figure>
+      <figure><img src="assets/images/decor/buffet-counter-flowers.webp" srcset="assets/images/decor/buffet-counter-flowers-800.webp 800w, assets/images/decor/buffet-counter-flowers.webp 1400w" sizes="(min-width: 960px) 23vw, (min-width: 640px) 34vw, 68vw" width="1400" height="933" style="object-position:22% 50%" alt="Buffet counter with a gold cloth, stacked plates and a large flower vase" loading="lazy" decoding="async"><figcaption>Buffet counter</figcaption></figure>
+      <figure><img src="assets/images/decor/dining-tables-gold.webp" srcset="assets/images/decor/dining-tables-gold-800.webp 800w, assets/images/decor/dining-tables-gold.webp 1400w" sizes="(min-width: 960px) 23vw, (min-width: 640px) 34vw, 68vw" width="1400" height="933" style="object-position:42% 50%" alt="Round dining tables with gold cloths, flower centrepieces and chairs tied with gold bows" loading="lazy" decoding="async"><figcaption>Dining tables</figcaption></figure>
+      <figure><img src="assets/images/decor/copper-serving-dishes.webp" srcset="assets/images/decor/copper-serving-dishes-800.webp 800w, assets/images/decor/copper-serving-dishes.webp 1400w" sizes="(min-width: 960px) 23vw, (min-width: 640px) 34vw, 68vw" width="1400" height="2489" style="object-position:50% 58%" alt="Row of polished copper serving dishes on a buffet table with white flowers" loading="lazy" decoding="async"><figcaption>Copper serving dishes</figcaption></figure>
+      <figure><img src="assets/images/decor/outdoor-buffet-flowers.webp" srcset="assets/images/decor/outdoor-buffet-flowers-800.webp 800w, assets/images/decor/outdoor-buffet-flowers.webp 1400w" sizes="(min-width: 960px) 23vw, (min-width: 640px) 34vw, 68vw" width="1400" height="934" style="object-position:12% 50%" alt="Long outdoor buffet table dressed with orange flowers" loading="lazy" decoding="async"><figcaption>Outdoor buffet</figcaption></figure>
+    </div>
+    <p class="decor-foot"><a class="btn btn-line" href="https://wa.me/917200700398?text=Hi%20MD%20Ali%20Catering%2C%20I%20would%20like%20to%20ask%20about%20dining%20and%20buffet%20decoration%20for%20my%20function." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask about decoration</a></p>
   </div>
 </section>
 
@@ -453,28 +560,13 @@
   </div>
 </section>
 
-<section class="section coal" id="decoration">
-  <div class="wrap">
-    <div class="intro">
-      <h2>Decoration ideas for your function</h2>
-      <p>Banana-tree entrances, jasmine garlands, brass lamps. Share a style you like and we will tell you what we can arrange.</p>
-    </div>
-    <div class="decor-grid">
-      <figure class="first"><img src="assets/images/decor/wedding-garlands.webp" srcset="assets/images/decor/wedding-garlands-800.webp 800w, assets/images/decor/wedding-garlands.webp 1400w" sizes="(min-width: 960px) 30vw, 92vw" width="1400" height="932" alt="Jasmine and rose wedding garlands laid on a banana leaf" loading="lazy" decoding="async"><figcaption>Wedding garlands</figcaption></figure>
-      <figure><img src="assets/images/decor/banana-tree-entrance.webp" srcset="assets/images/decor/banana-tree-entrance-800.webp 800w, assets/images/decor/banana-tree-entrance.webp 1400w" sizes="(min-width: 960px) 30vw, 46vw" width="1400" height="2010" alt="Doorway with banana trees on both sides, brass pots and hanging flowers" loading="lazy" decoding="async"><figcaption>Banana-tree entrance</figcaption></figure>
-      <figure><img src="assets/images/decor/leaf-flower-backdrop.webp" srcset="assets/images/decor/leaf-flower-backdrop-800.webp 800w, assets/images/decor/leaf-flower-backdrop.webp 1400w" sizes="(min-width: 960px) 30vw, 46vw" width="1400" height="2100" alt="Strings of yellow and white flowers over a wall of banana leaves" loading="lazy" decoding="async"><figcaption>Leaf and flower backdrop</figcaption></figure>
-      <figure><img src="assets/images/decor/manjal-neerattu-setup.webp" srcset="assets/images/decor/manjal-neerattu-setup-800.webp 800w, assets/images/decor/manjal-neerattu-setup.webp 1400w" sizes="(min-width: 960px) 30vw, 46vw" width="1400" height="2100" alt="Marigold ring in front of a banana leaf backdrop for a turmeric ceremony" loading="lazy" decoding="async"><figcaption>Manjal Neerattu Vizha</figcaption></figure>
-      <figure><img src="assets/images/decor/brass-lamp-jasmine.webp" srcset="assets/images/decor/brass-lamp-jasmine-800.webp 800w, assets/images/decor/brass-lamp-jasmine.webp 1400w" sizes="(min-width: 960px) 30vw, 46vw" width="1400" height="933" alt="Tall brass lamp dressed with jasmine, with plates of fruit and bananas" loading="lazy" decoding="async"><figcaption>Brass lamp and jasmine</figcaption></figure>
-    </div>
-    <p class="decor-foot"><a class="btn btn-line" href="https://wa.me/917200700398?text=Hi%20MD%20Ali%20Catering%2C%20I%20would%20like%20to%20ask%20about%20decoration%20for%20my%20event." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask about decoration</a></p>
-  </div>
-</section>
-
-<section class="section" id="faq">
+<section class="section coal" id="faq">
   <div class="wrap faq">
     <h2>Before you book</h2>
     <div>
       <details open><summary>What is the minimum order?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>1 KG of biryani, delivered to your home.</p></details>
+      <details><summary>How much is 1 KG of biryani?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Mutton biryani is ₹1,700 per KG and chicken biryani is ₹900 per KG. Dalcha is included, with raita or oil brinjal.</p></details>
+      <details><summary>Do you arrange the stage, music and sweets?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Yes. We can add stage decoration, welcome drinks, ice cream, sweets, paan, chenda melam, a DJ and teddy dance to your function.</p></details>
       <details><summary><span>Do you cater both veg and <span class="nb">non-veg</span>?</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Yes. We prepare fully veg, fully non-veg and mixed menus, and we plan the dishes with you.</p></details>
       <details><summary>How many guests can you serve?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Up to 5,000 guests at a single function. There is no minimum, so small gatherings are welcome too.</p></details>
       <details><summary>Which areas do you serve?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>We cater across Tamil Nadu and travel to any district, city or town. Please include your venue when you ask for a quote.</p></details>
@@ -500,14 +592,15 @@
     <form id="enquiry-form" novalidate>
       <p class="form-note">This form prepares a WhatsApp message with your details. You only need to press send.</p>
       <div class="chosen" id="chosen">
-        <p id="chosen-title" tabindex="-1"><b>Your dishes</b></p>
+        <p id="chosen-title" tabindex="-1"><b>Your selection</b></p>
         <ul class="chips" id="chips"></ul>
-        <div class="chosen-actions"><a class="linklike" id="more-dishes" href="#menu">Choose dishes from the menu</a><button class="linklike" type="button" id="clear-picks" hidden>Clear all</button><button class="linklike" type="button" id="undo-clear" hidden>Undo</button></div>
+        <p class="hint" id="which-biryani" role="status" hidden>Which biryani would you like? <button class="linklike" type="button" data-pick="Mutton Biryani">Mutton</button> <button class="linklike" type="button" data-pick="Chicken Biryani">Chicken</button></p>
+        <div class="chosen-actions"><a class="linklike" id="more-dishes" href="#menu">Choose dishes from the menu</a><a class="linklike" href="#extras">Add stage, sweets or music</a><button class="linklike" type="button" id="clear-picks" hidden>Clear all</button><button class="linklike" type="button" id="undo-clear" hidden>Undo</button></div>
       </div>
       <div class="f-row">
         <div class="f"><label for="f-name">Your name <span lang="ta">பெயர்</span></label><input id="f-name" name="name" required autocomplete="name" maxlength="80" aria-describedby="err-name"><p class="err" id="err-name" role="alert"></p></div>
         <div class="f"><label for="f-type">Occasion <i>(optional)</i> <span lang="ta">விசேஷம்</span></label>
-          <select id="f-type" name="type"><option value="">Select an occasion</option><option>Home order (from 1 KG)</option><option>Bulk parcels</option><option>Wedding</option><option>Reception</option><option>Birthday</option><option>Manjal Neerattu Vizha</option><option>Baby shower</option><option>Kari Virundhu</option><option>House function</option><option>Corporate event</option><option>Other</option></select></div>
+          <select id="f-type" name="type"><option value="">Select an occasion</option><option>Home order (from 1 KG)</option><option>Bulk parcels</option><option>Wedding</option><option>Reception</option><option>Birthday</option><option>Manjal Neerattu Vizha</option><option>Baby shower</option><option>Kari Virundhu</option><option>House function</option><option>Corporate event</option><option>Other</option></select><p class="hint" id="event-hint" role="status" hidden>You have chosen services for a function. Please select your occasion.</p></div>
       </div>
       <div class="f-row">
         <div class="f"><label for="f-guests"><b id="l-guests">Guests or KG</b> <span lang="ta">எத்தனை பேர் / கிலோ</span></label><input id="f-guests" name="guests" required maxlength="60" placeholder="300 guests, or 5 KG" aria-describedby="err-guests"><p class="err" id="err-guests" role="alert"></p></div>

@@ -1,5 +1,10 @@
+# originals and local tools
 raw/
 .idea/
 .codesight/
 .playwright-mcp/
 .DS_Store
+
+# Vercel
+.vercel/
+.env*

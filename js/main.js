@@ -26,17 +26,34 @@
   });
 
   /* Dish picker: ticked dishes flow into the action bar, the form and the message */
-  const boxes = $$('.dishes input'), bar = $('.bar'), barSend = $('#bar-send'), barLabel = $('#bar-label');
+  const boxes = $$('.dishes input, .extra input'), bar = $('.bar'), barSend = $('#bar-send'), barLabel = $('#bar-label');
   const status = $('#pick-status'), chips = $('#chips');
   const form = $('#enquiry-form'), f = form.elements;
-  const nonVeg = b => !$('.mark', b.parentElement).classList.contains('veg');
+  const isExtra = b => Boolean(b.closest('.extra'));
+  const nonVeg = b => !isExtra(b) && !$('.mark', b.parentElement).classList.contains('veg');
+  const pickedOf = extra => boxes.filter(b => b.checked && isExtra(b) === extra).map(b => b.value);
   let cleared = [];
   const picked = () => boxes.filter(b => b.checked).map(b => b.value);
   const syncClash = () => {
     $('#clash').hidden = !(f.pref.value === 'Veg' && boxes.some(b => b.checked && nonVeg(b)));
   };
+  /* Gentle prompts when the order type and the selection do not fit together */
+  const BIRYANI = ['Mutton Biryani', 'Chicken Biryani'], FUNCTION_ONLY = ['Stage decoration', 'Chenda melam', 'DJ', 'Teddy dance'];
+  const syncHints = () => {
+    const list = picked(), type = f.type.value;
+    $('#which-biryani').hidden = !(type.startsWith('Home') && !list.some(d => BIRYANI.includes(d)));
+    $('#event-hint').hidden = !(/^(Home|Bulk)/.test(type) && list.some(d => FUNCTION_ONLY.includes(d)));
+  };
+  $('#which-biryani').addEventListener('click', e => {
+    const b = e.target.closest('[data-pick]');
+    if (!b) return;
+    boxes.find(x => x.value === b.dataset.pick).checked = true;
+    syncPicks(true); save();
+    $('#chosen-title').focus({ preventScroll: true });
+  });
   const syncPicks = announce => {
-    const list = picked(), n = list.length, dishes = `${n} ${n === 1 ? 'dish' : 'dishes'}`;
+    const list = picked(), n = list.length;
+    const dishes = pickedOf(true).length ? `${n} ${n === 1 ? 'item' : 'items'}` : `${n} ${n === 1 ? 'dish' : 'dishes'}`;
     bar.classList.toggle('has-picks', n > 0);
     barLabel.textContent = n ? `Quote for ${dishes}` : 'WhatsApp us';
     barSend.href = n ? '#enquiry-form' : waLink('Hi MD Ali Catering, I would like to enquire about catering for my function.');
@@ -53,8 +70,8 @@
     $('#more-dishes').textContent = n ? 'Add more dishes' : 'Choose dishes from the menu';
     $('#clear-picks').hidden = !n;
     $('#undo-clear').hidden = !cleared.length;
-    syncClash();
-    if (announce) status.textContent = n ? `${dishes} selected` : 'No dishes selected';
+    syncClash(); syncHints();
+    if (announce) status.textContent = n ? `${dishes} selected` : 'Nothing selected';
   };
   chips.addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -109,12 +126,25 @@
       'Bulk parcels': ['Number of parcels', '100 parcels', 'Delivery place']
     }[f.type.value] || ['Guests or KG', '300 guests, or 5 KG', 'Venue or town'];
     $('#l-guests').textContent = qty; f.guests.placeholder = hint; $('#l-location').textContent = place;
+    syncHints();
   };
-  f.type.addEventListener('change', syncType);
-  $$('.go').forEach(a => a.addEventListener('click', () => {
+  /* 300 guests must never turn into 300 KG: a number typed for another kind of order is cleared */
+  const kindOf = type => (type.match(/^(Home|Bulk)/) || ['Function'])[0];
+  const FITS = { Home: /kg|kilo|கிலோ/i, Bulk: /parcel|pack|பார்சல்/i, Function: /guest|people|pax|kg|kilo|பேர்|கிலோ/i };
+  let kind = 'Function';
+  const changeType = () => {
+    const next = kindOf(f.type.value);
+    const clear = next !== kind && f.guests.value && !FITS[next].test(f.guests.value);
+    if (clear) f.guests.value = '';
+    kind = next;
+    syncType();
+    if (clear || f.guests.getAttribute('aria-invalid') === 'true') check('guests');
+  };
+  f.type.addEventListener('change', changeType);
+  $$('.go[data-type]').forEach(a => a.addEventListener('click', () => {
     if (a.dataset.type) f.type.value = a.dataset.type;
     else if (/^(Home|Bulk)/.test(f.type.value)) f.type.value = '';
-    syncType(); save();
+    changeType(); save();
   }));
 
   /* Keep the enquiry if the phone reloads the page (this tab only) */
@@ -130,6 +160,7 @@
         boxes.forEach(b => { b.checked = d.picks.includes(b.value); });
       }
     } catch {}
+    kind = kindOf(f.type.value);
     syncType(); syncPicks(false);
   };
   form.addEventListener('input', save);
@@ -254,6 +285,7 @@
   const posterWatch = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
     $$('video', e.target).forEach(v => { v.poster = `${v.dataset.clip}.webp`; });
+    $$('img', e.target).forEach(i => { i.loading = 'eager'; });  /* clipped until their step, so lazy loading would fetch them late */
     posterWatch.unobserve(e.target);
   }), { rootMargin: '900px' });
   const clipWatch = new IntersectionObserver(entries => {
@@ -282,12 +314,47 @@
   addEventListener('scroll', () => { stageTick ||= requestAnimationFrame(trackStage); }, { passive: true });
   trackStage();
 
+  /* Extra services: each picture makes its own entrance once, then plays again on hover or when picked */
+  if (!calm) {
+    const extras = $$('.extra');
+    $('.extras').classList.add('will-animate');
+    const play = el => {
+      el.classList.remove('play');
+      void el.offsetWidth;
+      el.classList.add('play');
+    };
+    const extraWatch = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      extraWatch.unobserve(e.target);
+      const show = () => { e.target.classList.add('in'); play(e.target); };
+      $('img', e.target).decode().then(show, show);  /* never animate a picture that has not arrived */
+    }), { threshold: .35 });
+    /* a picture hidden for its entrance may be skipped by lazy loading, so it is fetched when near */
+    const extraLoad = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      extraLoad.unobserve(e.target);
+      $('img', e.target).loading = 'eager';
+    }), { rootMargin: '900px' });
+    extras.forEach(el => {
+      extraLoad.observe(el);
+      extraWatch.observe(el);
+      el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && el.classList.contains('in')) play(el); });
+      $('input', el).addEventListener('change', e => { if (e.target.checked) play(el); });
+    });
+  }
+
   /* Enquiry form: checks the essentials, then opens WhatsApp with the message written */
   const now = new Date();
   f.date.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   const rules = {
     name: v => v ? '' : 'Please enter your name.',
-    guests: v => v ? '' : 'Please enter the number of guests, parcels or KG.',
+    guests: v => {
+      const kind = kindOf(f.type.value), n = parseFloat((v.replace(/,/g, '').match(/\d+(\.\d+)?/) || [])[0]);
+      if (!(n > 0)) return { Home: 'Please enter the quantity in KG, such as 2 KG.', Bulk: 'Please enter the number of parcels, such as 100.', Function: 'Please enter a number, such as 300 guests or 5 KG.' }[kind];
+      if (kind === 'Home' && n < 1) return 'Home orders start from 1 KG.';
+      if (kind === 'Function' && n > 5000 && !/kg|kilo|கிலோ/i.test(v)) return 'We serve up to 5,000 guests at one function. Please call us for a larger one.';
+      return '';
+    },
     location: v => v ? '' : 'Please enter your venue or town.',
     date: v => !v || v >= f.date.min ? '' : 'This date has passed. Please choose another.',
     phone: v => !v || /^\d{8,15}$/.test(v.replace(/\D/g, '')) ? '' : 'Please enter a valid phone number.'
@@ -316,7 +383,8 @@
       `Guests / Qty: ${val('guests')}`,
       `Location: ${val('location')}`,
       `Food: ${f.pref.value || 'Not decided'}`,
-      picked().length && `Dishes: ${picked().join(', ')}`,
+      pickedOf(false).length && `Dishes: ${pickedOf(false).join(', ')}`,
+      pickedOf(true).length && `Other services: ${pickedOf(true).join(', ')}`,
       val('notes') && `Notes: ${val('notes')}`
     ].filter(Boolean).join('\n');
     const url = waLink(message);

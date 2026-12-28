@@ -1,0 +1,9 @@
+.git
+.idea
+.codesight
+.playwright-mcp
+.DS_Store
+.env*
+raw
+README.md
+assets/CREDITS.md
